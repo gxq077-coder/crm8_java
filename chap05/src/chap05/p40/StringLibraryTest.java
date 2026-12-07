@@ -67,8 +67,31 @@ public class StringLibraryTest {
 				String str16 = new String("Great work today!");
 				String[] strArray = str16.split(" ");
 				for (int i = 0; i < strArray.length; i++) {
-					System.out.printf("strArray[%d] = %s \n",i,strArray);
+					System.out.printf("strArray[%d] = %s \n",i,strArray[i]);
 				}
+				// 13. trim(String): 문자열의 앞뒤 공백 제거
+				String str17 = new String("         Hello java!       ");
+				System.out.printf("**%s**\n",str17);
+				System.out.printf("**%s**\n",str17.trim());
+				
+				// 14. 객체(문자열)비교는 ==이것으로 안된다. 무조건 다른방법(함수)으로 해야된다.
+				String str18 = new String("java");
+				String str19 = new String("java");
+				String str20 = "java";
+				String str21 = "java";
+				
+				System.out.printf("str18 = str19 결과 %b \n",str18 == str19);
+				System.out.printf("str20 = str21 결과 %b \n",str20 == str21);
+				System.out.printf("str18.equals(str19) 결과 %b \n",str18.equals(str19));
+				System.out.printf("str20.equals(str21) 결과 %b \n",str20.equals(str21));
+				System.out.printf("str18.equals(str20) 결과 %b \n",str18.equals(str20));
+				
+				// 15. equalsIgnoreCase : 서로다른 문자열을 대소문자로 상관없이 비교하는 방법
+				String str22 = new String("JAVA");
+				String str23 = new String("java");
+				System.out.printf("str22.equals(str23) 결과 %b \n",str22.equals(str23));
+				System.out.printf("str22. equalsIgnoreCase(str23) 결과 %b \n",str22. equalsIgnoreCase(str23));
+				
 				
 	}
 

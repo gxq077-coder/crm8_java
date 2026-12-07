@@ -1,4 +1,4 @@
-package chap05.p20;
+package chap05.p19;
 
 public class TwoDimentionArray {
 
