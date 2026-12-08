@@ -8,9 +8,19 @@ public class Car {
   int no;	
   boolean obstacleFlag;
   
+  public Car(String color, String type, String name, int no, boolean obstacleFlag) {
+  	super();
+  	this.color = color;
+  	this.type = type;
+  	this.name = name;
+  	this.no = no;
+  	this.obstacleFlag = obstacleFlag;
+  }
+  
   //멤버함수, getter, setter, 계산함수
    
   
+
 	//멤버함수(운전하는)
   public void drive() {
 		//만약에 운전자의 이름이 없다면 종료한다,
