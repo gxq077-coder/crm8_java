@@ -3,6 +3,8 @@ package chap09.p14;
 public class StaticTest {
 
 	public static void main(String[] args) {
+		
+		
 		// Student 객체를 3개 만든다.
 		Student student1 = new Student("길동", 100, 100, 100);
 		Student student2 = new Student("순동", 90, 90, 90);

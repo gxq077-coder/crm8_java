@@ -13,6 +13,7 @@ public class Student {
 	public static int studentObjectCount = 0;
 	
 	
+	
 	//생성자(디생,매생,this통합): class
 	public Student() {
 		this(null, 0, 0, 0);
