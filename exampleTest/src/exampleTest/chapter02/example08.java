@@ -1,46 +1,51 @@
 package exampleTest.chapter02;
 
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 public class example08 {
 
-    private static String gender;
+	public static void main(String[] args) {
+		Scanner scan = new Scanner(System.in);
+		//1.주민번호 패턴매칭
+		String pattern = "^[0-9]{6}-[1-4]{1}[0-9]{6}$"; 
+		
+		try {
+			//1.주민번호입력(주민번호패턴검색)
+			System.out.print("주민번호입력:");
+			String registNumber = scan.nextLine();
+			boolean flag = Pattern.matches(pattern, registNumber);
+			if (flag == false) {
+				throw new ResistPatternException("주민번호예외발생");
+				//System.out.println("주민번호를 잘못입력하셨습니다. 프로그램종료");
+				//return; 
+			}
+			//2.남자인지 여자인지 구별
+			char gender = registNumber.charAt(7);
+			switch (gender) {
+			case '1':
+			case '3':
+				System.out.println("남자");
+				break;
+			case '2':
+			case '4':
+				System.out.println("여자");
+				break;
+			default:
+				System.out.println("잘못입력으로 성별구별이 안됨!");
+				break;
+			}
+		} catch (ResistPatternException e) {
+			System.out.println("주민번호 패턴예외발생");
+			System.out.println(e.getMessage());
+		} catch (Exception e) {
+			System.out.println("예외발생");
+			e.printStackTrace();
+		}
+		
+		
+		System.out.println("The end!");
 
-		public static void main(String[] args) {
+	}
 
-    	//주민번호를이용하여남자인지여자인지구분하여출력하세요.
-    	//입력데이터예시)- 주민번호: 990819-2123456    	
-    	
-        // 1. 키보드로부터 입력받는다.
-        Scanner scan = new Scanner(System.in);
-
-        System.out.print("주민번호를 입력하세요(- 포함) :");
-        String strNum = scan.nextLine();
-
-        // 2. 입력받은 문자열을 추출
-        strNum.charAt(8);
-       
-        
-        //3. 성별구분
-        String gneder;
-
-        if (strNum.charAt(8) == 1 ) {
-            gender = "남자";
-        } else {
-        	  gender = "여자";
-        }
-       
-               
-        // 3. 출력
-       
-//        System.out.printf("나이 : %d \n",age);
-        System.out.printf("%s \n", gender);
-        
-
-        // 4. 종료
-        scan.close();
-        System.out.println("The end!");
-    }
-
-    
 }
