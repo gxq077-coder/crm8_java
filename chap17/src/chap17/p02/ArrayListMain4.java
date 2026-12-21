@@ -36,7 +36,6 @@ public class ArrayListMain4 {
 		 System.out.printf("al.toString: %s \n", al.toString());
 		 
 		
-		
 		 //5.다른 리스트를 현재 리스트의 2번째 위치(나)에 추가 
 		//[가, 나, 차, 라, 바, 사, 카, 타] + [파, 하] => [가, 파, 하, 나, 차, 라, 바, 사, 카, 타]
 		 ArrayList<String> al3 = new ArrayList<String>();
@@ -105,6 +104,13 @@ public class ArrayListMain4 {
 		 String[] strArr4 = new String[] {"다","라","바"};
 		 ArrayList<String> al5 = new ArrayList<String>(Arrays.asList(strArr4));
 		 System.out.printf("ArrayList<String> al5 = new ArrayList<String>(Arrays.asList(strArr4)) = %s \n", al5.toString());
+		 
+		//18.List내용중에 원하는 객체가 있는지 체크하는 함수.
+			//contains(Object obj)
+			//al5 [바, 라, 사] 
+			
+			System.out.printf("al5 [바, 라, 사] = al5.contains(\"바\") : \n %s \n",al5.contains("바"));
+			System.out.printf("al5 [바, 라, 사] = al5.contains(\"가\") : \n %s \n",al5.contains("가"));
 
 	}
 
