@@ -45,7 +45,7 @@ public class Run {
 		//3.학생 성적 출력
 		//학생 점수 합계 : 315 
 		//학생 점수 평균 : 63.0
-		int total =0;
+		int total = 0;
 		for (Student student : set) {
 			total = total + student.getScore();
 		}
