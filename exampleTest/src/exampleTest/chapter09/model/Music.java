@@ -6,6 +6,7 @@ public class Music implements Comparable<Music>{
 		//멤변
 	private String title; 
 	private String singer; 
+	private int rank;
 	
 		//생성자(디생,매생,this통합,부모생성자책임), (static블럭)
 	public Music() {
@@ -18,24 +19,33 @@ public class Music implements Comparable<Music>{
 			this.singer = singer;
 		}
 
-		public String getTitle() {
-			return title;
-		}
-
-		public void setTitle(String title) {
-			this.title = title;
-		}
-
-		public String getSinger() {
-			return singer;
-		}
-
-		public void setSinger(String singer) {
-			this.singer = singer;
-		}
 
 		//멤함(인멤함,정멤함,추함,연산,겟터,셋터,오버라이딩(equals,hashcode,toString))
 		
+		public String getTitle() {
+			return title;
+		}
+		
+		public void setTitle(String title) {
+			this.title = title;
+		}
+		
+		public String getSinger() {
+			return singer;
+		}
+		
+		public void setSinger(String singer) {
+			this.singer = singer;
+		}
+						
+		public int getRank() {
+			return rank;
+		}
+
+		public void setRank(int rank) {
+			this.rank = rank;
+		}
+
 		@Override
 		public int hashCode() {
 			return Objects.hash(singer, title);
@@ -55,15 +65,17 @@ public class Music implements Comparable<Music>{
 		
 		@Override
 		public String toString() {
-			return "[" + title + ", " + singer + "]";
+			return "Music [title=" + title + ", singer=" + singer + ", rank=" + rank + "]";
 		}
-		
+
 		@Override
 		public int compareTo(Music m) {
+			//1차정렬(음수,0,양수)
 			int result = this.title.compareTo(m.title);
 			if (result !=0) {
 				return result;
 			}
+			//2차정렬(음수,0,양수)
 			return this.singer.compareTo(m.singer);
 		}
 		
