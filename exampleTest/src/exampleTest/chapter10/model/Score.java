@@ -1,9 +1,12 @@
 package exampleTest.chapter10.model;
 
+import java.util.Locale;
 import java.util.Objects;
 
+
+
 public class Score implements Comparable<Score>{
-	//멤변
+//멤변
 	private String name;
 	private int id;
 	private int kor;
@@ -68,6 +71,15 @@ public class Score implements Comparable<Score>{
 		this.math = math;
 	}
 
+	// 세 과목 점수의 합계와 평균
+	public int getTotal() {
+		return kor + eng + math;
+	}
+
+	public double getAverage() {
+		return getTotal() / 3.0;
+	}
+
 	@Override
 	public int hashCode() {
 		return Objects.hash(Integer.valueOf(id));
@@ -87,13 +99,14 @@ public class Score implements Comparable<Score>{
 
 	@Override
 	public String toString() {
-		return "StudnetModel [" + name + "," + id + "," + kor + "," + eng + "," + math + "]";
+		return String.format(Locale.ROOT, "StudentModel [%s,%d,%d,%d,%d] 총점 %d, 평균 %.2f",
+				name, id, kor, eng, math, getTotal(), getAverage());
 	}
 
 	@Override
 	public int compareTo(Score score) {
 		
-		return this.id - score.id;
+		return Integer.compare(this.id, score.id);
 	}
 	
 	
